@@ -1,0 +1,96 @@
+cd C:\Users\arugula.vamshi\finsight-prototype\backend
+venv\Scripts\activate
+uvicorn main:app --reload
+
+cd C:\Users\arugula.vamshi\finsight-prototype\frontend
+npm start
+
+
+
+FinSight AI — Setup Steps After Cloning
+========================================
+ 
+Repo: https://github.com/Arugula1992/finsight
+ 
+ 
+BEFORE YOU START — Get 2 free API keys
+---------------------------------------
+ 
+1. Groq key (primary AI)
+   → console.groq.com → Sign up → API Keys → Create API Key
+   → Starts with: gsk_...
+ 
+2. Gemini key (fallback AI)
+   → aistudio.google.com → Get API key → Create API key
+   → Starts with: AIza...
+ FinSight AI — Setup Steps After Cloning
+========================================
+ 
+Repo: https://github.com/Arugula1992/finsight
+ 
+ 
+BEFORE YOU START — Get 2 free API keys
+---------------------------------------
+ 
+1. Groq key (primary AI)
+   → console.groq.com → Sign up → API Keys → Create API Key
+   → Starts with: gsk_...
+ 
+2. Gemini key (fallback AI)
+   → aistudio.google.com → Get API key → Create API key
+   → Starts with: AIza...
+
+TERMINAL 1 — Backend (do once)
+--------------------------------
+ 
+cd finsight\backend
+python -m venv venv
+venv\Scripts\activate
+pip install fastapi uvicorn pandas numpy scikit-learn prophet openai python-dotenv faiss-cpu sentence-transformers
+ 
+Create .env file (paste as one line, replace the keys):
+python -c "open('.env','w',encoding='utf-8').write('API_KEY=gsk_xxx\nGEMINI_API_KEY=AQ.xxx');print('Done')"
+ 
+python generate_data.py
+python build_rag.py        ← downloads ~90MB on first run, needs internet
+uvicorn main:app --reload  ← leave this running, do not close
+
+TERMINAL 2 — Frontend (do once, open a NEW terminal)
+------------------------------------------------------
+ 
+cd finsight\frontend
+npm install
+npm start                  ← browser opens at http://localhost:3000
+ 
+ 
+EVERY TIME AFTER THAT
+----------------------
+ 
+Terminal 1:
+  cd finsight\backend
+  venv\Scripts\activate
+  uvicorn main:app --reload
+ 
+Terminal 2:
+  cd finsight\frontend
+  npm start
+ 
+ 
+GETTING UPDATES
+---------------
+ 
+cd finsight
+git pull
+(then restart uvicorn)
+ 
+ 
+QUICK FIXES
+-----------
+ 
+(venv) not showing         → run venv\Scripts\activate from backend/ folder
+API key not found          → run: type .env  to check the file exists
+Groq 429 rate limit        → normal, system switches to Gemini automatically
+Browser shows CORS error   → backend not running, check Terminal 1
+npm install fails          → run node --version, needs v18+
+Voice not working          → use Chrome browser only
+Chat says not reachable    → restart uvicorn in Terminal 1
